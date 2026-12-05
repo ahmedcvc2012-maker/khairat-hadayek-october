@@ -1,0 +1,9 @@
+&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"&gt;
+  &lt;circle cx="256" cy="256" r="256" fill="#176b3a"/&gt;
+  &lt;path d="M256 120c-20 0-40 10-50 30l-40 80h180l-40-80c-10-20-30-30-50-30z" fill="#4caf50"/&gt;
+  &lt;path d="M216 230l-40 60h160l-40-60h-80z" fill="#8bc34a"/&gt;
+  &lt;circle cx="220" cy="330" r="30" fill="#f4a340"/&gt;
+  &lt;circle cx="292" cy="330" r="30" fill="#f4a340"/&gt;
+  &lt;circle cx="256" cy="370" r="20" fill="#f4a340"/&gt;
+  &lt;path d="M256 390v40" stroke="#176b3a" stroke-width="8" stroke-linecap="round"/&gt;
+&lt;/svg&gt;
