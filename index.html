@@ -1,13 +1,14 @@
-<!doctype html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#176b3a">
-<title>خيرات حدائق أكتوبر | خضار وفاكهة طازجة</title>
-<style>
+&lt;!doctype html&gt;
+&lt;html lang="ar" dir="rtl"&gt;
+&lt;head&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;meta name="viewport" content="width=device-width,initial-scale=1"&gt;
+&lt;meta name="theme-color" content="#176b3a"&gt;
+&lt;link rel="manifest" href="manifest.webmanifest"&gt;
+&lt;title&gt;خيرات حدائق أكتوبر | خضار وفاكهة طازجة&lt;/title&gt;
+&lt;style&gt;
 :root{--green:#176b3a;--deep:#104d2b;--lime:#e8f5e9;--ink:#203027;--muted:#68766d;--line:#e4ebe5;--orange:#f4a340}
-*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f7faf7;color:var(--ink)}
+*,:before,:after{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f7faf7;color:var(--ink)}
 header{background:linear-gradient(125deg,var(--deep),#23834a);color:white;padding:22px 5vw 30px}
 nav{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1150px;margin:auto}
 .brand{font-size:23px;font-weight:800}.brand span{color:#c9f3b9}
@@ -43,61 +44,63 @@ footer{margin-top:45px;background:#102f1d;color:#e8f5e9;padding:28px 18px;text-a
 .small{font-size:12px;color:var(--muted)}
 @media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}.hero-card{display:none}}
 @media(max-width:520px){.grid{grid-template-columns:1fr 1fr;gap:9px}.card{padding:10px}.emoji{height:78px;font-size:42px}.form-grid,.admin-box{grid-template-columns:1fr}.brand{font-size:19px}.section-head{align-items:start;flex-direction:column}}
-</style>
-</head>
-<body>
-<header>
-<nav><div class="brand">🥬 خيرات <span>حدائق أكتوبر</span></div><a href="#order">اطلب الآن ←</a></nav>
-<div class="hero">
- <div><span class="pill">طازة كل يوم • طلب مسبق • توصيل للمنازل</span>
- <h1>خضارك وفاكهتك الطازة<br>لحد باب البيت</h1>
- <p>اختار احتياجاتك من الخضار والفاكهة، ابعت طلبك، وإحنا نجهزه بعناية ونوصله لمنطقتك.</p>
- <a class="pill" href="#products" style="text-decoration:none;color:white">تصفح المنتجات</a></div>
- <div class="hero-card">🍅 🥒 🍊<p>اختيار طازج وفرز بعناية</p></div>
-</div>
-</header>
-<main>
- <div class="section-head"><div><h2 id="products">المنتجات</h2><div class="sub">أسعار استرشادية على متوسط أسعار الجملة بسوق العبور — تحديث 5 ديسمبر 2026. قد يختلف سعر البيع النهائي حسب الجودة والتوصيل.</div></div></div>
- <div class="toolbar"><input class="search" id="search" placeholder="ابحث عن منتج..."><select id="category" style="max-width:190px"><option value="الكل">كل المنتجات</option><option>خضار</option><option>فاكهة</option></select></div>
- <div class="grid" id="productGrid"></div>
- <section class="panel" id="order">
-  <h2>🛒 سلة الطلب</h2><div id="cartItems" class="note">السلة فارغة حاليًا.</div>
-  <div class="total" id="total">الإجمالي: 0 جنيه</div>
-  <h2 style="font-size:20px;margin:20px 0 12px">بيانات التوصيل</h2>
-  <div class="form-grid">
-   <input id="customer" placeholder="الاسم بالكامل">
-   <input id="phone" placeholder="رقم الموبايل">
-   <select id="area"><option value="">اختار المنطقة</option><option>247 عمارة</option><option>266 عمارة</option><option>390 عمارة</option><option>دار مصر</option><option>هرم سيتي</option></select>
-   <input id="address" placeholder="العنوان بالتفصيل">
-   <select id="slot"><option>الفترة الصباحية 7 ص - 10 ص</option><option>الفترة الصباحية 10 ص - 1 ظ</option></select>
-   <select id="payment" class="full" onchange="togglePaymentInfo()"><option value="الدفع عند الاستلام">الدفع عند الاستلام</option><option value="إنستا باي">الدفع عن طريق إنستا باي</option></select>
-   <div id="instapayInfo" class="full" style="display:none;background:#eef7ef;border:1px solid #cfe5d2;border-radius:12px;padding:14px;line-height:1.9">
-    <b>الدفع عن طريق إنستا باي</b><br>رقم التحويل: <b dir="ltr">01206667345</b><br>
-    <span class="note">من فضلك أكّد الطلب أولًا وانتظر تأكيد الإجمالي، ثم حوّل المبلغ واحتفظ بإيصال التحويل لإرساله على واتساب. تأكد من اسم المستلم داخل تطبيق إنستا باي قبل التحويل.</span>
-   </div>
-   <textarea id="notes" class="full" rows="2" placeholder="ملاحظات على الطلب (اختياري)"></textarea>
-   <button class="primary full" onclick="sendOrder()">إرسال الطلب عبر واتساب</button>
-  </div>
-  <p class="note">الأسعار استرشادية على متوسط أسعار الجملة بسوق العبور بتاريخ 5-12-2026 وليست سعر تجزئة مضمونًا؛ يتم تأكيد السعر النهائي ورسوم التوصيل قبل اعتماد الطلب. إرسال الطلب يفتح واتساب برسالة جاهزة للمراجعة.</p>
- </section>
- <section class="panel admin">
-  <details><summary>إدارة المنتجات والأسعار (على هذا الجهاز)</summary>
-   <div class="admin-box">
-    <input id="adminName" placeholder="اسم المنتج">
-    <select id="adminCat"><option>خضار</option><option>فاكهة</option></select>
-    <input id="adminPrice" type="number" min="0" placeholder="السعر بالجنيه">
-    <input id="adminUnit" placeholder="الوحدة مثل: كيلو / طبق">
-    <button class="primary" onclick="addProduct()">إضافة منتج</button>
-    <button class="primary" style="background:#66756b" onclick="resetProducts()">استعادة المنتجات التجريبية</button>
-   </div>
-   <p class="small">تنبيه: التعديلات محفوظة محليًا في نفس المتصفح فقط، وليست لوحة إدارة مشتركة على الإنترنت.</p>
-  </details>
- </section>
-</main>
-<footer>خيرات حدائق أكتوبر<br>للطلب والاستفسار: <b dir="ltr">+20 10 16570260</b><br>مناطق الخدمة: 247 عمارة • 266 عمارة • 390 عمارة • دار مصر • هرم سيتي</footer>
-<script>
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;header&gt;
+&lt;nav&gt;&lt;div class="brand"&gt;🥬خيرات &lt;span&gt;حدائق أكتوبر&lt;/span&gt;&lt;/div&gt;&lt;a href="#order"&gt;اطلب الآن ←&lt;/a&gt;&lt;/nav&gt;
+&lt;div class="hero"&gt;
+&lt;div&gt;&lt;span class="pill"&gt;طازة كل يوم • طلب مسبق • توصيل للمنازل&lt;/span&gt;
+&lt;h1&gt;خضارك وفاكهتك الطازة&lt;br&gt;لحد باب البيت&lt;/h1&gt;
+&lt;p&gt;اختار احتياجاتك من الخضار والفاكهة، ابعت طلبك، وإحنا نجهزه بعناية ونوصله لمنطقتك.&lt;/p&gt;
+&lt;a class="pill" href="#products" style="text-decoration:none;color:white"&gt;تصفح المنتجات&lt;/a&gt;&lt;/div&gt;
+&lt;div class="hero-card"&gt;🍅 🥒 🍊&lt;p&gt;اختيار طازج وفرز بعناية&lt;/p&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/header&gt;
+&lt;main&gt;
+&lt;div class="section-head"&gt;&lt;div&gt;&lt;h2 id="products"&gt;المنتجات&lt;/h2&gt;&lt;div class="sub"&gt;أسعار استرشادية على متوسط أسعار الجملة بسوق العبور — تحديث 5 ديسمبر 2026. قد يختلف سعر البيع النهائي حسب الجودة والتوصيل.&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class="toolbar"&gt;&lt;input class="search" id="search" placeholder="ابحث عن منتج..."&gt;&lt;select id="category" style="max-width:190px"&gt;&lt;option value="الكل"&gt;كل المنتجات&lt;/option&gt;&lt;option&gt;خضار&lt;/option&gt;&lt;option&gt;فاكهة&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;
+&lt;div class="grid" id="productGrid"&gt;&lt;/div&gt;
+&lt;section class="panel" id="order"&gt;
+&lt;h2&gt;🛒 سلة الطلب&lt;/h2&gt;&lt;div id="cartItems" class="note"&gt;السلة فارغة حاليًا.&lt;/div&gt;
+&lt;div class="total" id="total"&gt;الإجمالي: 0 جنيه&lt;/div&gt;
+&lt;h2 style="font-size:20px;margin:20px 0 12px"&gt;بيانات التوصيل&lt;/h2&gt;
+&lt;div class="form-grid"&gt;
+&lt;input id="customer" placeholder="الاسم بالكامل"&gt;
+&lt;input id="phone" placeholder="رقم الموبايل"&gt;
+&lt;select id="area"&gt;&lt;option value=""&gt;اختار المنطقة&lt;/option&gt;&lt;option&gt;247 عمارة&lt;/option&gt;&lt;option&gt;266 عمارة&lt;/option&gt;&lt;option&gt;390 عمارة&lt;/option&gt;&lt;option&gt;دار مصر&lt;/option&gt;&lt;option&gt;هرم سيتي&lt;/option&gt;&lt;/select&gt;
+&lt;input id="address" placeholder="العنوان بالتفصيل"&gt;
+&lt;select id="slot"&gt;&lt;option&gt;الفترة الصباحية 7 ص - 10 ص&lt;/option&gt;&lt;option&gt;الفترة الصباحية 10 ص - 1 ظ&lt;/option&gt;&lt;/select&gt;
+&lt;select id="payment" class="full" onchange="togglePaymentInfo()"&gt;&lt;option value="الدفع عند الاستلام"&gt;الدفع عند الاستلام&lt;/option&gt;&lt;option value="إنستا باي"&gt;الدفع عن طريق إنستا باي&lt;/option&gt;&lt;/select&gt;
+&lt;div id="instapayInfo" class="full" style="display:none;background:#eef7ef;border:1px solid #cfe5d2;border-radius:12px;padding:14px;line-height:1.9"&gt;
+&lt;b&gt;الدفع عن طريق إنستا باي&lt;/b&gt;&lt;br&gt;
+رقم التحويل: &lt;b dir="ltr"&gt;01206667345&lt;/b&gt;&lt;br&gt;
+&lt;span class="note"&gt;من فضلك أكّد الطلب أولًا وانتظر تأكيد الإجمالي، ثم حوّل المبلغ واحتفظ بإيصال التحويل لإرساله على واتساب. تأكد من اسم المستلم داخل تطبيق إنستا باي قبل التحويل.&lt;/span&gt;
+&lt;/div&gt;
+&lt;textarea id="notes" class="full" rows="2" placeholder="ملاحظات على الطلب (اختياري)"&gt;&lt;/textarea&gt;
+&lt;button class="primary full" onclick="sendOrder()"&gt;إرسال الطلب عبر واتساب&lt;/button&gt;
+&lt;/div&gt;
+&lt;p class="note"&gt;الأسعار استرشادية على متوسط أسعار الجملة بسوق العبور بتاريخ 5-12-2026 وليست سعر تجزئة مضمونًا؛ يتم تأكيد السعر النهائي ورسوم التوصيل قبل اعتماد الطلب. إرسال الطلب يفتح واتساب برسالة جاهزة للمراجعة.&lt;/p&gt;
+&lt;/section&gt;
+&lt;section class="panel admin"&gt;
+&lt;details&gt;&lt;summary&gt;إدارة المنتجات والأسعار (على هذا الجهاز)&lt;/summary&gt;
+&lt;div class="admin-box"&gt;
+&lt;input id="adminName" placeholder="اسم المنتج"&gt;
+&lt;select id="adminCat"&gt;&lt;option&gt;خضار&lt;/option&gt;&lt;option&gt;فاكهة&lt;/option&gt;&lt;/select&gt;
+&lt;input id="adminPrice" type="number" min="0" placeholder="السعر بالجنيه"&gt;
+&lt;input id="adminUnit" placeholder="الوحدة مثل: كيلو / طبق"&gt;
+&lt;button class="primary" onclick="addProduct()"&gt;إضافة منتج&lt;/button&gt;
+&lt;button class="primary" style="background:#66756b" onclick="resetProducts()"&gt;استعادة المنتجات التجريبية&lt;/button&gt;
+&lt;/div&gt;
+&lt;p class="small"&gt;تنبيه: التعديلات محفوظة محليًا في نفس المتصفح فقط، وليست لوحة إدارة مشتركة على الإنترنت.&lt;/p&gt;
+&lt;/details&gt;
+&lt;/section&gt;
+&lt;/main&gt;
+&lt;footer&gt;خيرات حدائق أكتوبر&lt;br&gt;
+للطلب والاستفسار: &lt;b dir="ltr"&gt;+20 10 16570260&lt;/b&gt;&lt;br&gt;
+مناطق الخدمة: 247 عمارة • 266 عمارة • 390 عمارة • دار مصر • هرم سيتي&lt;/footer&gt;
+&lt;script&gt;
 const initial=[
-// خضار
 {name:"طماطم",cat:"خضار",price:0,unit:"كيلو",emoji:"🍅"},
 {name:"خيار",cat:"خضار",price:0,unit:"كيلو",emoji:"🥒"},
 {name:"بطاطس",cat:"خضار",price:0,unit:"كيلو",emoji:"🥔"},
@@ -124,7 +127,6 @@ const initial=[
 {name:"كزبرة خضراء",cat:"خضار",price:0,unit:"ربطة",emoji:"🌿"},
 {name:"شبت",cat:"خضار",price:0,unit:"ربطة",emoji:"🌿"},
 {name:"نعناع",cat:"خضار",price:0,unit:"ربطة",emoji:"🌿"},
-// فاكهة
 {name:"برتقال",cat:"فاكهة",price:0,unit:"كيلو",emoji:"🍊"},
 {name:"يوسفي",cat:"فاكهة",price:0,unit:"كيلو",emoji:"🍊"},
 {name:"موز",cat:"فاكهة",price:0,unit:"كيلو",emoji:"🍌"},
@@ -146,56 +148,78 @@ const initial=[
 {name:"أفوكادو",cat:"فاكهة",price:0,unit:"كيلو",emoji:"🥑"},
 {name:"بلح",cat:"فاكهة",price:0,unit:"كيلو",emoji:"🌴"}
 ];
-// متوسطات استرشادية (منتصف الحد الأدنى والأعلى) من أسعار جملة سوق العبور بتاريخ 5-12-2026، بالجنيه/كجم.
 const marketPrices={
 "طماطم":11,"خيار":11,"بطاطس":23.5,"بصل":18.5,"ثوم":27.5,"جزر":9,"فلفل أخضر":9,"فلفل ألوان":27.5,"كوسة":10,"باذنجان":6.5,"ملوخية":15,"بامية":52.5,"فاصوليا خضراء":17.5,"بسلة":30,"سبانخ":12.5,"بروكلي":21,"ليمون":17.5,"بطاطا":6,"بنجر":6.5,
 "برتقال":12.5,"يوسفي":11,"موز":25,"تفاح أحمر":65,"تفاح أخضر":65,"عنب أحمر":20,"مانجو":40,"جوافة":12,"فراولة":25,"رمان":25,"كمثرى":150,"خوخ":75,"برقوق":75,"كانتلوب":15,"أناناس":75,"كيوي":125,"أفوكادو":150,"بلح":22.5
 };
-initial.forEach(p=>{if(marketPrices[p.name]!==undefined){p.price=marketPrices[p.name];p.unit=(p.unit||"كيلو");}else{p.price=null;}});
-// أضف الأصناف الجديدة حتى لو كان المتصفح يحتفظ بالقائمة التجريبية القديمة.
+initial.forEach(p=&gt;{
+if(marketPrices[p.name]!==undefined){
+ p.price=marketPrices[p.name];
+ p.unit=(p.unit||"كيلو");
+}else{
+ p.price=null;
+}
+});
 const savedProducts=JSON.parse(localStorage.getItem("kh_products")||"null");
-let products=savedProducts? [...initial.map(p=>({...p,...(savedProducts.find(x=>x.name===p.name)||{}),price:p.price})),...savedProducts.filter(x=>!initial.some(p=>p.name===x.name))]:initial;
+let products=savedProducts? [...initial.map(p=&gt;({...p,...(savedProducts.find(x=&gt;x.name===p.name)||{}),price:p.price})),...savedProducts.filter(x=&gt;!initial.some(p=&gt;p.name===x.name))]:initial;
 let cart={};
 function save(){localStorage.setItem("kh_products",JSON.stringify(products))}
 function render(){
- const q=document.getElementById("search").value.trim();
- const c=document.getElementById("category").value;
- const list=products.map((p,i)=>({...p,i})).filter(p=>(c==="الكل"||p.cat===c)&&p.name.includes(q));
- document.getElementById("productGrid").innerHTML=list.map(p=>`<article class="card"><div class="emoji">${p.emoji||"🥬"}</div><h3>${p.name}</h3><div class="price">${p.price!==null&&p.price!==undefined?p.price+" جنيه / "+p.unit:"السعر غير متاح حاليًا"}</div>${p.unit==="كيلو"?`<div class="weight-control"><small>الوزن (كجم)</small><input id="weight-${p.i}" type="number" min="0.1" step="0.1" value="1" aria-label="الوزن بالكيلو"></div>`:""}<button onclick="addToCart(${p.i})">أضف للسلة</button></article>`).join("")||"<p>لا توجد منتجات مطابقة.</p>";
- renderCart();
+const q=document.getElementById("search").value.trim();
+const c=document.getElementById("category").value;
+const list=products.map((p,i)=&gt;({...p,i})).filter(p=&gt; (c==="الكل"||p.cat===c)&amp;&amp;p.name.includes(q));
+document.getElementById("productGrid").innerHTML=list.map(p=&gt;`&lt;article class="card"&gt;&lt;div class="emoji"&gt;${p.emoji||"🥬"}&lt;/div&gt;&lt;h3&gt;${p.name}&lt;/h3&gt;&lt;div class="price"&gt;  ${p.price!==null&amp;&amp;p.price!==undefined?p.price+" جنيه / "+p.unit:"السعر غير متاح حاليًا"}&lt;/div&gt; ${p.unit==="كيلو"?`&lt;div class="weight-control"&gt;&lt;small&gt;الوزن (كجم)&lt;/small&gt;&lt;input id="weight-${p.i}" type="number" min="0.1" step="0.1" value="1" aria-label="الوزن بالكيلو"&gt;&lt;/div&gt;`:""}&lt;button onclick="addToCart(${p.i})"&gt;أضف للسلة&lt;/button&gt;&lt;/article&gt;`).join("")||"&lt;p&gt;لا توجد منتجات مطابقة.&lt;/p&gt;";
+renderCart();
 }
 function addToCart(i){
- const p=products[i];let qty=1;
- if(p.unit==="كيلو") {qty=Number(document.getElementById("weight-"+i)?.value||1);if(!Number.isFinite(qty)||qty<=0){alert("اكتب وزنًا صحيحًا أكبر من صفر.");return}}
- cart[i]=(cart[i]||0)+qty;renderCart();
+const p=products[i];let qty=1;
+if(p.unit==="كيلو") {qty=Number(document.getElementById("weight-"+i)?.value||1);if(!Number.isFinite(qty)||qty&lt;=0){alert("اكتب وزنًا صحيحًا أكبر من صفر.");return}}
+cart[i]=(cart[i]||0)+qty;
+renderCart();
 }
-function changeQty(i,d){cart[i]=(cart[i]||0)+d;if(cart[i]<=0)delete cart[i];renderCart()}
+function changeQty(i,d){cart[i]=(cart[i]||0)+d;if(cart[i]&lt;=0)delete cart[i];renderCart()}
 function renderCart(){
- let keys=Object.keys(cart);let total=0,unknown=false;
- document.getElementById("cartItems").innerHTML=keys.length?keys.map(k=>{let p=products[k],q=cart[k],line=p.price!==null&&p.price!==undefined?p.price*q:null;if(line===null)unknown=true;else total+=line;return `<div class="cart-row"><span>${p.name} × ${q} ${p.unit}</span><span>${line===null?"السعر عند التأكيد":line.toFixed(2)+" جنيه"} <span class="qty"><button onclick="changeQty(${k},-0.25)">−</button> <button onclick="changeQty(${k},0.25)">+</button></span></span></div>`}).join("") : "السلة فارغة حاليًا.";
- document.getElementById("total").textContent="الإجمالي الاسترشادي: "+total.toFixed(2)+" جنيه"+(unknown?" + أصناف يُحدد سعرها عند التأكيد":"");
+let keys=Object.keys(cart);let total=0,unknown=false;
+document.getElementById("cartItems").innerHTML=keys.length?keys.map(k=&gt;{
+let p=products[k],q=cart[k],line=p.price!==null&amp;&amp;p.price!==undefined?p.price*q:null;
+if(line===null)unknown=true;else total+=line;
+return `&lt;div class="cart-row"&gt;&lt;span&gt;${p.name} × ${q} ${p.unit}&lt;/span&gt;&lt;span&gt; ${line===null?"السعر عند التأكيد":line.toFixed(2)+" جنيه"} &lt;span class="qty"&gt;&lt;button onclick="changeQty(${k},-0.25)"&gt;−&lt;/button&gt; &lt;button onclick="changeQty(${k},0.25)"&gt;+&lt;/button&gt;&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;`}).join("")
+:"السلة فارغة حاليًا.";
+document.getElementById("total").textContent="الإجمالي الاسترشادي: "+total.toFixed(2)+" جنيه"+(unknown?" + أصناف يحدد سعرها عند التأكيد":"");
 }
 function sendOrder(){
- const name=document.getElementById("customer").value.trim(),phone=document.getElementById("phone").value.trim(),area=document.getElementById("area").value,address=document.getElementById("address").value.trim();
- const keys=Object.keys(cart);if(!keys.length){alert("أضف منتجات للسلة أولًا.");return}
- if(!name||!phone||!area||!address){alert("من فضلك أكمل الاسم ورقم الموبايل والمنطقة والعنوان.");return}
- let lines=keys.map(k=>`${products[k].name}: ${cart[k]} ${products[k].unit} — ${products[k].price!==null&&products[k].price!==undefined?(products[k].price*cart[k]).toFixed(2)+" جنيه":"السعر عند التأكيد"}`);
- const payment=document.getElementById("payment").value;
- let msg=`طلب جديد من موقع خيرات حدائق أكتوبر%0Aطريقة الدفع: ${encodeURIComponent(payment)}%0A${payment==="إنستا باي"?"رقم إنستا باي للتحويل: 01206667345%0A":""}الاسم: ${encodeURIComponent(name)}%0Aموبايل العميل: ${encodeURIComponent(phone)}%0Aالمنطقة: ${encodeURIComponent(area)}%0Aالعنوان: ${encodeURIComponent(address)}%0Aموعد الاستلام: ${encodeURIComponent(document.getElementById("slot").value)}%0Aالمنتجات:%0A${encodeURIComponent(lines.join("\n"))}%0Aملاحظات: ${encodeURIComponent(document.getElementById("notes").value)}`;
- window.open("https://wa.me/201016570260?text="+msg,"_blank");
+const name=document.getElementById("customer").value.trim(),phone=document.getElementById("phone").value.trim(),area=document.getElementById("area").value,address=document.getElementById("address").value.trim();
+const keys=Object.keys(cart);if(!keys.length){alert("أضف منتجات للسلة أولًا.");return}
+if(!name||!phone||!area||!address){alert("من فضلك أكمل الاسم ورقم الموبايل والمنطقة والعنوان.");return}
+let lines=keys.map(k=&gt;`${products[k].name}: ${cart[k]} ${products[k].unit} — ${products[k].price!==null&amp;&amp;products[k].price!==undefined?(products[k].price*cart[k]).toFixed(2)+" جنيه":"السعر عند التأكيد"}`);
+const payment=document.getElementById("payment").value;
+let msg=`طلب جديد من موقع خيرات حدائق أكتوبر%0Aطريقة الدفع: ${encodeURIComponent(payment)}%0A${payment==="إنستا باي"?"رقم إنستا باي للتحويل: 01206667345%0A":""}الاسم: ${encodeURIComponent(name)}%0Amobiler: ${encodeURIComponent(phone)}%0Aالمنطقة: ${encodeURIComponent(area)}%0Aالعنوان: ${encodeURIComponent(address)}%0Aموعد الاستلام: ${encodeURIComponent(document.getElementById("slot").value)}%0Aالمنتجات:%0A${encodeURIComponent(lines.join("\n"))}%0Aملاحظات: ${encodeURIComponent(document.getElementById("notes").value)}`;
+window.open("https://wa.me/201016570260?text="+msg,"_blank");
 }
 function togglePaymentInfo(){
- document.getElementById("instapayInfo").style.display=document.getElementById("payment").value==="إنستا باي"?"block":"none";
+document.getElementById("instapayInfo").style.display=document.getElementById("payment").value==="إنستا باي"?"block":"none";
 }
 function addProduct(){
- let name=document.getElementById("adminName").value.trim(),price=Number(document.getElementById("adminPrice").value),unit=document.getElementById("adminUnit").value.trim(),cat=document.getElementById("adminCat").value;
- if(!name||!unit||!Number.isFinite(price)||price<0){alert("أدخل اسم المنتج والسعر والوحدة بشكل صحيح.");return}
- products.push({name,cat,price,unit,emoji:cat==="فاكهة"?"🍎":"🥬"});save();render();
- document.getElementById("adminName").value="";document.getElementById("adminPrice").value="";document.getElementById("adminUnit").value="";
+let name=document.getElementById("adminName").value.trim(),price=Number(document.getElementById("adminPrice").value),unit=document.getElementById("adminUnit").value.trim(),cat=document.getElementById("adminCat").value;
+if(!name||!unit||!Number.isFinite(price)||price&lt;0){alert("أدخل اسم المنتج والسعر والوحدة بشكل صحيح.");return}
+products.push({name,cat,price,unit,emoji:cat==="فاكهة"?"🍎":"🥬"});
+save();
+render();
+document.getElementById("adminName").value="";
+document.getElementById("adminPrice").value="";
+document.getElementById("adminUnit").value="";
 }
-function resetProducts(){if(confirm("استعادة القائمة التجريبية؟")){products=initial;save();render()}}
+function resetProducts(){
+if(confirm("استعادة القائمة التجريبية؟")){
+products=initial;
+save();
+render()
+}
+}
 document.getElementById("search").addEventListener("input",render);
 document.getElementById("category").addEventListener("change",render);
 render();
-</script>
-</body></html>
+&lt;/script&gt;
+&lt;script&gt;if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js');}&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
